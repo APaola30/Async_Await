@@ -86,8 +86,7 @@
     //GET
     const readButton = document.getElementById("getTodos");
     readButton.addEventListener("click", () => {
-      //getAllTodos(allTodosUrl);
-      //getAllTodosWithAsync(allTodosUrl);
+      
       operationGetAllTodos(allTodosUrl); 
     });
 
@@ -99,7 +98,7 @@
         task: addTodoForm.elements["todoTaskPost"].value,
         completed: addTodoForm.elements["todoCompletedPost"].checked,
       };
-      //addTodoWithFetch(allTodosUrl, formData);
+      
       await addTodoWithAsync(allTodosUrl, formData); 
       addTodoForm.reset();
     });
@@ -114,8 +113,8 @@
       };
       const todoId = updateTodoForm.elements["todoIdPut"].value;
       const singleTodoUrl = `/todos/${todoId}/`;
-      //updateTodoWithFetch(singleTodoUrl, formData);
-      await updateTodo(singleTodoUrl, formData); 
+      
+      await updateTodoAsyncAwait(singleTodoUrl, formData); 
       updateTodoForm.reset();
     });
 
@@ -125,8 +124,8 @@
       e.preventDefault();
       const todoId = deleteTodoForm.elements["todoIdDelete"].value;
       const singleTodoUrl = `/todos/${todoId}/`;
-      //deleteTodoWithFetch(singleTodoUrl);
-      await deleteTodo(singleTodoUrl); 
+      
+      await deleteTodoAsyncAwait(singleTodoUrl); 
       deleteTodoForm.reset();
     });
 

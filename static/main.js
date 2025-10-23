@@ -98,7 +98,7 @@ const addTodoWithAsync = async(url, payload)=>{
   console.log(data);
 }
 
-function updateTodo(url, payload) {
+/*function updateTodo(url, payload) {
   fetch(url, {
     method: "PUT",
     credentials: "same-origin",
@@ -112,7 +112,7 @@ function updateTodo(url, payload) {
   .then(data => {
     console.log(data);
   });
-}
+}*/
 
 //UpdateTodo async y await
 const updateTodoAsyncAwait = async(url, payload)=>{
@@ -129,7 +129,7 @@ const updateTodoAsyncAwait = async(url, payload)=>{
   console.log(data);
 }
 
-function deleteTodo(url) {
+/*function deleteTodo(url) {
   fetch(url, {
     method: "DELETE",
     credentials: "same-origin",
@@ -142,7 +142,7 @@ function deleteTodo(url) {
   .then(data => {
     console.log(data);
   });
-}
+}*/
 
 //deletodo con async y await
 
