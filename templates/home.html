@@ -76,7 +76,6 @@
 
 {% block javascript %}
 <script>
-  
   // fetch api examples
   (function() {
 
@@ -84,58 +83,54 @@
 
     const allTodosUrl = "{% url 'todos' %}";
 
-     // GET all todos
+    //GET
     const readButton = document.getElementById("getTodos");
     readButton.addEventListener("click", () => {
       //getAllTodos(allTodosUrl);
       //getAllTodosWithAsync(allTodosUrl);
-      operationGetAllTodos(allTodosUrl);
+      operationGetAllTodos(allTodosUrl); 
     });
 
     // POST
     const addTodoForm = document.getElementById("addTodoForm");
-    addTodoForm.addEventListener("submit", (e) => {
-      // prevent page reload
+    addTodoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      // get the values from the form fields
       const formData = {
         task: addTodoForm.elements["todoTaskPost"].value,
         completed: addTodoForm.elements["todoCompletedPost"].checked,
-      }
-      addTodo(allTodosUrl, formData);
+      };
+      //addTodoWithFetch(allTodosUrl, formData);
+      await addTodoWithAsync(allTodosUrl, formData); 
       addTodoForm.reset();
     });
 
     // PUT
     const updateTodoForm = document.getElementById("updateTodoForm");
-    updateTodoForm.addEventListener("submit", (e) => {
-      // prevent page reload
+    updateTodoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      // get the values from the form fields
       const formData = {
         task: updateTodoForm.elements["todoTaskPut"].value,
         completed: updateTodoForm.elements["todoCompletedPut"].checked,
-      }
-
+      };
       const todoId = updateTodoForm.elements["todoIdPut"].value;
       const singleTodoUrl = `/todos/${todoId}/`;
-      updateTodo(singleTodoUrl, formData);
+      //updateTodoWithFetch(singleTodoUrl, formData);
+      await updateTodo(singleTodoUrl, formData); 
       updateTodoForm.reset();
     });
 
     // DELETE
     const deleteTodoForm = document.getElementById("deleteTodoForm");
-    deleteTodoForm.addEventListener("submit", (e) => {
-      // prevent page reload
+    deleteTodoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-
       const todoId = deleteTodoForm.elements["todoIdDelete"].value;
       const singleTodoUrl = `/todos/${todoId}/`;
-      deleteTodo(singleTodoUrl);
+      //deleteTodoWithFetch(singleTodoUrl);
+      await deleteTodo(singleTodoUrl); 
       deleteTodoForm.reset();
     });
 
   })();
-
 </script>
+
 {% endblock %}

@@ -42,13 +42,13 @@ function getAllTodos(url) {
 
 
   const operationGetAllTodos = async (url) => {
-       r = await fetch(url, {
+      const r = await fetch(url, {
         headers: {
           "X-Requested-With": "XMLHttpRequest",
         }
       })
 
-      dt = await  r.json();
+     const dt = await  r.json();
 
     const todoList = document.getElementById("todoList");
     todoList.innerHTML = "";
@@ -66,7 +66,7 @@ function getAllTodos(url) {
 };
 
 
-function addTodo(url, payload) {
+/*function addTodo(url, payload) {
   fetch(url, {
     method: "POST",
     credentials: "same-origin",
@@ -80,8 +80,23 @@ function addTodo(url, payload) {
   .then(data => {
     console.log(data);
   });
-}
+}*/
 
+//addTodo Asyn y Await
+
+const addTodoWithAsync = async(url, payload)=>{
+  const r = await fetch (url, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: {
+      "X-Requested-With": "XMLHttpRequest",
+      "X-CSRFToken": getCookie("csrftoken"),
+    },
+    body: JSON.stringify({payload: payload})
+  })
+  const data = await r.json();
+  console.log(data);
+}
 
 function updateTodo(url, payload) {
   fetch(url, {
@@ -99,6 +114,20 @@ function updateTodo(url, payload) {
   });
 }
 
+//UpdateTodo async y await
+const updateTodoAsyncAwait = async(url, payload)=>{
+ const r = await fetch(url, {
+  method: "PUT",
+    credentials: "same-origin",
+    headers: {
+      "X-Requested-With": "XMLHttpRequest",
+      "X-CSRFToken": getCookie("csrftoken"),
+    },
+    body: JSON.stringify({payload: payload})
+  })
+  const data = await r.json()
+  console.log(data);
+}
 
 function deleteTodo(url) {
   fetch(url, {
@@ -113,4 +142,20 @@ function deleteTodo(url) {
   .then(data => {
     console.log(data);
   });
+}
+
+//deletodo con async y await
+
+const deleteTodoAsyncAwait = async(url) =>{
+  const r = await fetch(url,{
+     method: "DELETE",
+    credentials: "same-origin",
+    headers: {
+      "X-Requested-With": "XMLHttpRequest",
+      "X-CSRFToken": getCookie("csrftoken"),
+    }
+  })
+  const data = await r.json()
+  console.log(data);
+
 }
